@@ -2,7 +2,8 @@ import { useEffect, useRef, useState } from 'react'
 
 const categories = ['品牌设计', 'UI设计', 'IP设计', '活动市集', '文创周边', '其他']
 
-const optimizedImagePath = (source) => `/optimized${source.replace(/\.(?:jpe?g|png)$/i, '.webp')}`
+const assetBase = import.meta.env.BASE_URL
+const optimizedImagePath = (source) => `${assetBase}optimized${source.replace(/\.(?:jpe?g|png)$/i, '.webp')}`
 
 const projects = [
   {
@@ -595,11 +596,11 @@ function AboutView() {
       <picture>
         <source
           media="(max-width: 760px)"
-          srcSet="/optimized/images/about-page-mobile.jpg"
+          srcSet={`${assetBase}optimized/images/about-page-mobile.jpg?v=2`}
         />
         <img
           className="about-artwork"
-          src="/optimized/images/about-page.jpg"
+          src={`${assetBase}optimized/images/about-page.jpg?v=2`}
           alt=""
           aria-hidden="true"
           width="11999"
@@ -630,7 +631,7 @@ function AboutView() {
             <em>Profile</em>
           </h2>
           <div className="about-copy">
-            <p>拥有两年半平面设计经验，包含品牌视觉运营、UI界面设计、活动主视觉KV及线下物料、原创IP形象体系搭建、文创产品。承接空间平面类视觉落地设计，包含导视设计、空间导览地图、企业文化墙等关于平面类的设计。品牌商务PPT设计。精通多类AI生成工具，拥有自己AIGC工作流，赋能设计全流程，将AI能力融入创意构思、效果生成、细节优化全设计链路，提高作品完整性。</p>
+            <p>拥有三年平面设计经验，能独立完成中小型项目。包含品牌视觉运营，UI界面设计，活动主视觉KV及线下物料，原创IP形象体系搭建。文创周边设计，结合工艺特性打造差异化、趣味性的周边。承接空间平面类视觉落地设计，包含导视设计、空间导览地图、企业文化墙等关于平面类的设计。品牌商务PPT设计。精通多类AI生成工具，拥有自己AIGC工作流，赋能设计全流程，将AI能力融入创意构思、效果生成、细节优化全设计链路，提高作品完整性。</p>
             <p>设计是热爱，做到充满热爱。</p>
           </div>
         </section>
@@ -643,9 +644,9 @@ function AboutView() {
           </h2>
           <div className="about-copy about-work-copy">
             <p>落地13场全类型活动视觉设计，涵盖动漫主题活动、生活节、品牌推介会、企业年会；完成活动主视觉KV及配套线下线上物料设计。把控主KV核心视觉调性，统一全系列物料视觉体系，解决物料视觉脱节、宣传辨识度不足等问题。</p>
-            <p>完成4套IP设计工作，包含全新原创IP打造与存量IP形象迭代升级；规范IP全套视觉延展体系，解决品牌形象辨识度弱、旧IP形象老化、衍生应用适配性差、周边落地视觉不统一等痛点，塑造适配多场景传播的专属品牌卡通形象。</p>
+            <p>完成5套IP设计工作，包含全新原创IP打造与存量IP形象迭代升级；规范IP全套视觉延展体系，解决品牌形象辨识度弱、旧IP形象老化、衍生应用适配性差、周边落地视觉不统一等痛点，塑造适配多场景传播的专属品牌卡通形象。</p>
             <p>拥有15套UI设计的项目经验，覆盖APP、小程序、网页、平板多终端。针对B端优化信息层级，解决后台数据繁杂、操作路径冗长问题，提升运营办公效率；优化C端页面动线，降低用户理解成本，解决普通用户上手门槛高、流失率大问题。</p>
-            <p>完成7套品牌方案排版设计工作，涵盖品牌推介会、品牌服务介绍、品牌整体介绍等多元场景。梳理图文层级与视觉排版逻辑，解决方案内容杂乱、信息层级模糊、品牌展示调性不统一、商务呈现质感不足等问题，提升品牌宣讲与对外推介的专业度与说服力。</p>
+            <p>完成7套品牌方案排版设计工作，涵盖品牌推介会、品牌服务介绍、品牌整体介绍等多元场景。图文层级与视觉排版逻辑，解决方案内容杂乱、信息层级模糊、品牌展示调性不统一、商务呈现质感不足等问题，提升品牌宣讲与对外推介的专业度与说服力。</p>
           </div>
         </section>
 
