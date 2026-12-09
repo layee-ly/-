@@ -523,7 +523,7 @@ button {
   display: grid;
   grid-template-columns: minmax(300px, 0.85fr) minmax(620px, 1.55fr);
   gap: 10vw;
-  transition: min-height 320ms ease, padding-bottom 320ms ease;
+  transition: min-height 320ms ease, padding-bottom 320ms ease !important;
 }
 
 .project-intro.collapsed {
@@ -554,7 +554,7 @@ button {
   max-height: 300px;
   overflow: hidden;
   opacity: 1;
-  transition: max-height 320ms ease, margin-top 320ms ease, opacity 220ms ease;
+  transition: max-height 320ms ease, margin-top 320ms ease, opacity 240ms ease !important;
 }
 
 .project-intro-meta dl > div {
@@ -575,19 +575,17 @@ button {
 
 .project-intro-copy h2 {
   display: flex;
-  align-items: center;
-  gap: 8px;
   margin-bottom: 42px;
-  transition: margin-bottom 320ms ease;
+  transition: margin-bottom 320ms ease !important;
 }
 
 .detail-close {
-  display: inline-grid;
-  place-items: center;
-  width: 18px;
-  height: 18px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
   padding: 0;
   color: inherit;
+  letter-spacing: inherit;
   background: transparent;
   border: 0;
   cursor: pointer;
@@ -621,10 +619,15 @@ button {
 }
 
 .project-intro-copy-content {
-  max-height: 500px;
-  overflow: hidden;
+  display: grid;
+  grid-template-rows: 1fr;
   opacity: 1;
-  transition: max-height 320ms ease, opacity 220ms ease;
+  transition: grid-template-rows 320ms ease, opacity 240ms ease !important;
+}
+
+.project-intro-copy-content > div {
+  min-height: 0;
+  overflow: hidden;
 }
 
 .project-intro.collapsed .project-intro-meta-content {
@@ -638,7 +641,7 @@ button {
 }
 
 .project-intro.collapsed .project-intro-copy-content {
-  max-height: 0;
+  grid-template-rows: 0fr;
   opacity: 0;
 }
 

@@ -48,6 +48,15 @@ const projects = [
     liftInGrid: true,
   },
   {
+    title: '三进可乐饼',
+    category: 'IP设计',
+    image: '/projects/sanjin-croquette/cover.webp',
+    href: '#/project/sanjin-croquette',
+    position: 'center',
+    secondaryOnly: true,
+    liftInGrid: true,
+  },
+  {
     title: '暖新云巢',
     category: 'UI设计',
     image: '/images/ui-nuanxin-main.png',
@@ -349,6 +358,12 @@ const hairuilinPages = Array.from({ length: 4 }, (_, index) => ({
   height: 4500,
 }))
 
+const sanjinCroquettePages = [3021, 1350, 1350, 1350, 2418, 1350, 1350, 1350, 1350, 1350, 1350, 1350, 1350, 1350].map((height, index) => ({
+  src: `/projects/sanjin-croquette/pages/page-${String(index + 1).padStart(2, '0')}.webp`,
+  width: 2400,
+  height,
+}))
+
 const projectDetails = {
   picpals: {
     title: 'PICPALS 匹克球',
@@ -400,6 +415,15 @@ const projectDetails = {
       '角色系统围绕外形轮廓、身体比例、表情与色彩进行统一塑造，以乳白色为主体，结合柔和的腮红与轻盈的透明感细节，强化温柔、灵动的海洋气质。项目进一步通过造型设定、三视图与场景画面完成形象延展，为后续内容传播及周边应用建立稳定的视觉基础。',
     ],
     pages: hairuilinPages,
+  },
+  'sanjin-croquette': {
+    title: '三进可乐饼',
+    category: 'IP Design',
+    services: ['IP形象设计', '场景与周边延展'],
+    intro: [
+      '这是为韩国品牌三进（SAMJIN AMOOK）设计的 IP，以可乐饼为原型。设计保留了金黄炸衣的颗粒感和被咬去一口的轮廓，搭配印有品牌标识的帽子、短小的四肢和俏皮的表情，把食物的酥脆感转化为角色特征。方案从草图、三视图和不同口味的角色变体出发，进一步发展出厨师造型与滑板场景，并将形象应用于挂件、贴纸、收纳包和玻璃杯等周边。',
+    ],
+    pages: sanjinCroquettePages,
   },
   'nuanxin-cloud': {
     title: '暖新云巢',
@@ -799,7 +823,7 @@ export default function App() {
             <div className="project-intro-meta">
               <h1 id="project-detail-title">{detailProject.title}</h1>
 
-              <dl className="project-intro-meta-content">
+              <dl className="project-intro-meta-content" aria-hidden={!introOpen}>
                 <div>
                   <dt>Category</dt>
                   <dd>{detailProject.category}</dd>
@@ -819,14 +843,16 @@ export default function App() {
                   onClick={() => setIntroOpen((open) => !open)}
                   aria-expanded={introOpen}
                   aria-controls="project-intro-copy-content"
-                  aria-label={introOpen ? '收起项目简介' : '展开项目简介'}
+                  aria-label={introOpen ? '收起项目介绍' : '展开项目介绍'}
                 >
                   <span className="detail-close-dot" aria-hidden="true" />
+                  项目介绍
                 </button>
-                项目介绍
               </h2>
-              <div className="project-intro-copy-content" id="project-intro-copy-content">
-                {detailProject.intro.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+              <div className="project-intro-copy-content" id="project-intro-copy-content" aria-hidden={!introOpen}>
+                <div>
+                  {detailProject.intro.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+                </div>
               </div>
             </div>
           </section>
